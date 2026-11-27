@@ -33,15 +33,15 @@ Checkout prefills the student’s name, email, and phone, and stores the course 
 
 Until the key and WhatsApp number are set, the enroll button does not pretend that payment is open.
 
-## Course lengths
+## Course list
 
-| Days | Name | Price (INR) |
-| ---: | --- | ---: |
-| 7 | First Step | 1,499 |
-| 14 | Your Pattern | 2,499 |
-| 21 | Triggers | 3,999 |
-| 30 | Which, and Where | 5,499 |
-| 60 | Make the Change | 8,999 |
-| 90 | Your Own Version | 12,999 |
+| Course | Form | Sale price | Actual price |
+| --- | --- | ---: | ---: |
+| Overview Session | 1 session | ₹99 | ₹200 |
+| Introductory | 7 days | ₹2,500 | ₹3,500 |
+| Adapt | 30 days, group | ₹4,999 | ₹15,000 |
+| Adapt | 30 days, personal | ₹29,999 | ₹49,999 |
+| Serious Practice | 45 days, group | ₹60,000 | ₹90,000 |
+| Serious Practice | 45 days, in person | ₹99,999.99 if admitted | ₹1,20,000 |
 
-Change any of these in `config.js`. The story on the page lives in `index.html`.
+The in-person year is not sold from the button. The button takes the ₹500 application fee only. Change a fee in `config.js`. The story on the page lives in `index.html`.

@@ -21,6 +21,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -465,16 +467,63 @@ h3 { font-size: 1.55rem; margin: 0 0 0.45rem; }
 }
 
 .course .price {
-  margin-top: auto;
+  margin: 0;
   font-family: var(--serif);
   font-size: 1.85rem;
   color: var(--cream);
   letter-spacing: -0.03em;
 }
 
+.price-line {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+}
+
+.course .price-actual {
+  color: #d7cbb8;
+  font-size: 1.15rem;
+  text-decoration-thickness: 2px;
+}
+
+.result .price-line { margin-top: 0.4rem; }
+
+.result .price-actual {
+  color: #6e5226;
+  font-size: 1.05rem;
+}
+
+.result .price-line .price-note {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .course .minutes { color: #c9bfb2; font-size: 0.92rem; margin: 0.15rem 0 0.85rem; }
 
 .course .enroll { width: 100%; }
+
+.course--select { border-color: rgba(227, 201, 138, 0.55); }
+
+.seats {
+  margin: 0.15rem 0 0;
+  color: #e3c98a;
+  font-size: 0.95rem;
+}
+
+.price-note {
+  color: #e7dcc4;
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.admission-note {
+  max-width: 46rem;
+  margin: 1.4rem 0 0;
+  color: #e7dcc4;
+}
 
 .chooser {
   background: var(--paper-2);

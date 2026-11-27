@@ -2,11 +2,19 @@
   const cfg = window.BLESSED;
   if (!cfg || !Array.isArray(cfg.courses)) return;
 
-  const inr = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  });
+  function money(amount) {
+    const paise = Math.round(Number(amount) * 100) % 100 !== 0;
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: paise ? 2 : 0,
+      maximumFractionDigits: paise ? 2 : 0,
+    }).format(amount);
+  }
+
+  function payable(course) {
+    return course.selective ? course.applicationFee : course.price;
+  }
 
   const waNumber = String(cfg.whatsappNumber || "").replace(/\D/g, "");
   const key = String(cfg.razorpayKeyId || "").trim();
@@ -46,28 +54,37 @@
   const grid = document.querySelector("#course-grid");
 
   cfg.courses.forEach((course) => {
-    const pace = course.days <= 14 ? "short" : course.days <= 30 ? "month" : "long";
     const card = document.createElement("article");
-    card.className = "course";
+    card.className = "course" + (course.selective ? " course--select" : "");
     card.id = "course-" + course.id;
-    card.dataset.pace = pace;
+    card.dataset.pace = course.lane;
     const points = course.includes.slice(0, 3);
     card.innerHTML =
       "<p class='card-kicker'>" +
-      escapeHtml(course.ribbon || course.step) +
+      escapeHtml(course.format) +
       "</p><div class='days-row'><span class='days'>" +
       course.days +
-      "</span><span class='days-unit'>days</span></div><h3>" +
+      "</span><span class='days-unit'>" +
+      escapeHtml(course.unit) +
+      "</span></div><h3>" +
       escapeHtml(course.name) +
-      "</h3><p class='summary'>" +
+      "</h3>" +
+      (course.seats ? "<p class='seats'>" + escapeHtml(course.seats) + "</p>" : "") +
+      "<p class='summary'>" +
       escapeHtml(course.summary) +
       "</p><ul>" +
       points.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") +
-      "</ul><p class='price'>" +
-      inr.format(course.price) +
-      "</p><p class='minutes'>" +
+      "</ul><p class='price-line'><span class='price'>" +
+      money(course.price) +
+      "</span>" +
+      (course.actual ? "<s class='price-actual'>" + money(course.actual) + "</s>" : "") +
+      "</p>" +
+      (course.priceNote ? "<p class='price-note'>" + escapeHtml(course.priceNote) + "</p>" : "") +
+      "<p class='minutes'>" +
       escapeHtml(course.minutes) +
-      "</p><button class='btn light enroll' type='button'>Enroll &amp; pay</button>";
+      "</p><button class='btn light enroll' type='button'>" +
+      escapeHtml(course.button || "Enroll & pay") +
+      "</button>";
     card.querySelector(".enroll").addEventListener("click", () => openCheckout(course));
     grid.appendChild(card);
   });
@@ -86,46 +103,61 @@
 
   const questions = [
     {
-      prompt: "What is most true of you today?",
+      prompt: "What are you looking for?",
       options: [
-        { label: "I need to decide, and take one small step.", scores: { first: 4, pattern: 1 } },
-        { label: "I do not yet see my own pattern clearly.", scores: { pattern: 4, triggers: 2 } },
-        { label: "I can feel the pattern, but not what sets it off.", scores: { triggers: 4, match: 1 } },
-        { label: "I have tried practices that did not fit the day I was having.", scores: { match: 4, change: 1 } },
-        { label: "I can see it, and I am ready to change it.", scores: { change: 4, version: 2 } },
-        { label: "I want the whole path, with time to make it mine.", scores: { version: 5 } },
+        { id: "look", label: "I want to understand my pattern before I commit." },
+        { id: "week", label: "I am ready for a first week of practice." },
+        { id: "adapt", label: "I want 30 days to adapt the practice." },
+        { id: "serious", label: "I am a serious practitioner and want 45 days." },
       ],
     },
     {
-      prompt: "How long has this postponing been with you?",
+      prompt: "How do you want to practise?",
       options: [
-        { label: "It belongs to this season of my life.", scores: { first: 2, pattern: 2 } },
-        { label: "Many months.", scores: { triggers: 2, match: 2, change: 1 } },
-        { label: "Years.", scores: { change: 2, version: 3 } },
+        { id: "group", label: "With a group." },
+        { id: "personal", label: "Personally, one to one." },
+        { id: "inperson", label: "In person, for the selective 45-day year." },
+        { id: "either", label: "I am not sure yet." },
       ],
     },
     {
-      prompt: "How long can you give this on a working day?",
+      prompt: "Have you finished a Do It Now course with full attendance? The overview session does not count.",
       options: [
-        { label: "About 15 minutes.", scores: { first: 3, pattern: 2 } },
-        { label: "About 20 to 25 minutes.", scores: { triggers: 2, match: 3, change: 1 } },
-        { label: "About 30 minutes, and I can stay with it.", scores: { change: 2, version: 3 } },
+        { id: "no", label: "No. I have not finished one yet." },
+        { id: "yes", label: "Yes. I completed one with full attendance." },
       ],
     },
   ];
 
-  const why = {
-    first: "Begin with the decision and the first small step. Seven days is enough to feel whether this is yours.",
-    pattern: "You need to learn your own pattern before a technique can be honest.",
-    triggers: "You are ready to see what sets the pattern off: state, place, and the moment just before the delay.",
-    match: "You need the part that took a decade to become clear — which practice, when, and where.",
-    change: "You can already see the pattern. A longer course is for making the change, without turning it into another task you avoid.",
-    version: "You asked for the whole path, and the time to become a better version of your own self.",
-  };
-
   const chooser = document.querySelector("#chooser");
   let step = 0;
   const picked = [];
+
+  function courseById(id) {
+    return cfg.courses.find((course) => course.id === id);
+  }
+
+  function recommend() {
+    const want = questions[0].options[picked[0]].id;
+    const how = questions[1].options[picked[1]].id;
+    const done = questions[2].options[picked[2]].id;
+    if (want === "look") return { course: courseById("overview") };
+    if (want === "week") return { course: courseById("intro") };
+    if (want === "adapt") {
+      return { course: courseById(how === "personal" ? "adapt-personal" : "adapt-group") };
+    }
+    if (want === "serious" && (how === "inperson" || how === "personal")) {
+      if (done !== "yes") {
+        return {
+          course: courseById("intro"),
+          blocked:
+            "The 45-day in-person course does not take an application until you have finished one full course with full attendance. The overview session does not count. Begin with the 7-day introductory course.",
+        };
+      }
+      return { course: courseById("serious-personal") };
+    }
+    return { course: courseById("serious-group") };
+  }
 
   function renderChooser() {
     const q = questions[step];
@@ -153,36 +185,33 @@
   }
 
   function renderResult() {
-    const scores = {};
-    cfg.courses.forEach((course) => (scores[course.id] = 0));
-    picked.forEach((optionIndex, questionIndex) => {
-      const scoresForOption = questions[questionIndex].options[optionIndex].scores;
-      Object.keys(scoresForOption).forEach((id) => {
-        scores[id] = (scores[id] || 0) + scoresForOption[id];
-      });
-    });
-    let best = cfg.courses[0];
-    cfg.courses.forEach((course) => {
-      if (scores[course.id] > scores[best.id]) best = course;
-    });
-
+    const pick = recommend();
+    const best = pick.course;
+    const lengthLabel = best.unit === "session" ? "1 session" : best.days + " days";
     chooser.innerHTML = "";
     const result = document.createElement("div");
     result.className = "result";
     result.innerHTML =
-      "<p class='progress'>A length that fits these answers</p><h3>" +
-      best.days +
-      " days · " +
+      "<p class='progress'>" +
+      (pick.blocked ? "Not yet" : "A course that fits these answers") +
+      "</p><h3>" +
+      lengthLabel +
+      " · " +
       escapeHtml(best.name) +
+      " · " +
+      escapeHtml(best.format) +
       "</h3><p>" +
-      escapeHtml(why[best.id] || best.summary) +
-      "</p><p class='price'>" +
-      inr.format(best.price) +
+      escapeHtml(pick.blocked || best.summary) +
+      "</p><p class='price-line'><span class='price'>" +
+      money(best.price) +
+      "</span>" +
+      (best.actual ? "<s class='price-actual'>" + money(best.actual) + "</s>" : "") +
+      (best.selective ? "<span class='price-note'>Course fee if admitted. Apply with " + money(best.applicationFee) + ".</span>" : "") +
       "</p>";
     const enroll = document.createElement("button");
     enroll.className = "btn";
     enroll.type = "button";
-    enroll.textContent = "Enroll in " + best.name;
+    enroll.textContent = best.selective ? "Apply" : "Enroll in " + best.name;
     enroll.addEventListener("click", () => openCheckout(best));
     const again = document.createElement("button");
     again.className = "back";
@@ -218,17 +247,24 @@
     success.hidden = true;
     error.textContent = "";
     status.textContent = "";
-    document.querySelector("#checkout-title").textContent = course.days + " days · " + course.name;
-    document.querySelector("#checkout-price").textContent = inr.format(course.price) + " · one payment";
+    const lengthLabel = course.unit === "session" ? "1 session" : course.days + " days";
+    document.querySelector("#checkout-title").textContent =
+      lengthLabel + " · " + course.name + " · " + course.format;
+    document.querySelector("#checkout-price").textContent = course.selective
+      ? money(course.applicationFee) +
+        " · application fee. This does not reserve a seat. If you are admitted, the course fee is " +
+        money(course.price) +
+        "."
+      : money(course.price) + " · one payment";
     const submit = document.querySelector("#pay-button");
     if (keyOk) {
-      submit.textContent = "Pay with Razorpay";
+      submit.textContent = course.selective ? "Pay the application fee" : "Pay with Razorpay";
       submit.disabled = false;
     } else if (waNumber) {
       submit.textContent = "Continue on WhatsApp";
       submit.disabled = false;
     } else {
-      submit.textContent = "Enrollment opens shortly";
+      submit.textContent = course.selective ? "Application opens shortly" : "Enrollment opens shortly";
       submit.disabled = true;
     }
     if (!dialog.open) dialog.showModal();
@@ -258,12 +294,23 @@
       await loadRazorpay();
       const rzp = new window.Razorpay({
         key: key,
-        amount: active.price * 100,
+        amount: Math.round(payable(active) * 100),
         currency: "INR",
         name: cfg.brand,
-        description: cfg.course + " — " + active.name + " · " + active.days + " days",
+        description:
+          cfg.course +
+          " — " +
+          active.name +
+          " · " +
+          active.format +
+          (active.selective ? " · application fee" : " · " + active.days + " " + active.unit),
         prefill: { name, email, contact: digits },
-        notes: { course_id: active.id, course_name: active.name, days: String(active.days) },
+        notes: {
+          course_id: active.id,
+          course_name: active.name,
+          format: active.format,
+          application: active.selective ? "yes" : "no",
+        },
         theme: { color: "#152824" },
         modal: {
           confirm_close: true,
@@ -295,6 +342,12 @@
     form.hidden = true;
     success.hidden = false;
     document.querySelector("#payment-id").textContent = person.paymentId || "Sent on WhatsApp";
+    const note = document.querySelector("#success-copy");
+    if (note) {
+      note.textContent = course.selective
+        ? "This reference is for the application fee only. It is not admission. Blessed Mind will read your questionnaire, your practice, and the interview before any place is offered."
+        : "Keep this reference. Blessed Mind matches it in Razorpay before the course begins.";
+    }
     const send = document.querySelector("#send-wa");
     if (waNumber && person.paymentId) {
       send.hidden = false;
@@ -306,7 +359,9 @@
 
   function openWhatsApp(course, person) {
     const lines = [
-      "Namaste. I want to enrol in Do It Now.",
+      course.selective
+        ? "Namaste. I am applying for the 45-day in-person course. I understand the fee does not reserve a seat."
+        : "Namaste. I want to enrol in Do It Now.",
       "Course: " + course.name + " (" + course.days + " days)",
       "Name: " + person.name,
       "Email: " + person.email,
