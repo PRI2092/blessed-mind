@@ -25,11 +25,11 @@ Checkout prefills the student’s name, email, and phone, and stores the course 
 
 ## GitHub Pages
 
-This folder includes `.github/workflows/pages.yml`.
-
-1. Create a public GitHub repository and push this project to `main`.
-2. In the repository, open Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. The first push runs the workflow. The site URL appears on the workflow run.
+1. Push this folder to a public GitHub repository, on the `main` branch.
+2. In the repository, open Settings → Pages.
+3. Under Build and deployment, set Source to **Deploy from a branch**.
+4. Choose branch `main` and folder `/ (root)`, then save.
+5. The site URL appears at the top of that settings page after a minute or two.
 
 Until the key and WhatsApp number are set, the enroll button does not pretend that payment is open.
 
