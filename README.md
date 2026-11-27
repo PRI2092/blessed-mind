@@ -1,0 +1,47 @@
+# Blessed Mind — Do It Now
+
+A one-page course site for **Blessed Mind**, the WhatsApp organisation of Pavan Ingale. The course is **Do It Now**: six lengths, from 7 to 90 days, for people who want to move out of procrastination.
+
+The page is static. It can be hosted on GitHub Pages. Payments use Razorpay Checkout in the browser. The Razorpay **Key Secret never goes in this repo**.
+
+## Before you publish
+
+Edit `config.js`:
+
+1. `razorpayKeyId` — from the Razorpay dashboard, API keys. Use a test key (`rzp_test_…`) first. A test key shows a banner on the site so nobody mistakes it for a real charge.
+2. `whatsappNumber` — country code, digits only, for example `9198XXXXXXXX`.
+3. Prices and course text, if you want them different.
+
+Optional: add a portrait at `assets/pavan.jpg`. If the file is missing, the page shows the initials PI.
+
+## Razorpay
+
+1. Create an account at [razorpay.com](https://razorpay.com/) and finish KYC before live payments.
+2. Generate API keys. Copy only the **Key ID** into `config.js`.
+3. Leave the **Key Secret** in the dashboard.
+4. When a student pays, open Razorpay → Payments and confirm the payment id before you send the course. This site cannot verify a signature, because that needs the secret on a server.
+
+Checkout prefills the student’s name, email, and phone, and stores the course name in the payment notes.
+
+## GitHub Pages
+
+This folder includes `.github/workflows/pages.yml`.
+
+1. Create a public GitHub repository and push this project to `main`.
+2. In the repository, open Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. The first push runs the workflow. The site URL appears on the workflow run.
+
+Until the key and WhatsApp number are set, the enroll button does not pretend that payment is open.
+
+## Course lengths
+
+| Days | Name | Price (INR) |
+| ---: | --- | ---: |
+| 7 | First Step | 1,499 |
+| 14 | Your Pattern | 2,499 |
+| 21 | Triggers | 3,999 |
+| 30 | Which, and Where | 5,499 |
+| 60 | Make the Change | 8,999 |
+| 90 | Your Own Version | 12,999 |
+
+Change any of these in `config.js`. The story on the page lives in `index.html`.
