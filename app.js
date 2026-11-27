@@ -43,45 +43,45 @@
     footerWa.href = "https://wa.me/" + waNumber;
   }
 
-  const path = document.querySelector("#length-path");
   const grid = document.querySelector("#course-grid");
 
   cfg.courses.forEach((course) => {
-    const jump = document.createElement("button");
-    jump.type = "button";
-    jump.innerHTML = "<strong>" + course.days + "</strong><em>" + escapeHtml(course.step) + "</em>";
-    jump.addEventListener("click", () => {
-      document.getElementById("course-" + course.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    path.appendChild(jump);
-
+    const pace = course.days <= 14 ? "short" : course.days <= 30 ? "month" : "long";
     const card = document.createElement("article");
-    card.className = "course" + (course.full ? " course--full" : "");
+    card.className = "course";
     card.id = "course-" + course.id;
+    card.dataset.pace = pace;
+    const points = course.includes.slice(0, 3);
     card.innerHTML =
-      "<header><div class='days'>" +
+      "<p class='card-kicker'>" +
+      escapeHtml(course.ribbon || course.step) +
+      "</p><div class='days-row'><span class='days'>" +
       course.days +
-      "<small>days</small></div>" +
-      (course.ribbon ? "<div class='ribbon'>" + escapeHtml(course.ribbon) + "</div>" : "<div></div>") +
-      "</header><h3>" +
+      "</span><span class='days-unit'>days</span></div><h3>" +
       escapeHtml(course.name) +
-      "</h3><p>" +
+      "</h3><p class='summary'>" +
       escapeHtml(course.summary) +
-      "</p><p class='for'>" +
-      escapeHtml(course.forWhom) +
+      "</p><ul>" +
+      points.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") +
+      "</ul><p class='price'>" +
+      inr.format(course.price) +
       "</p><p class='minutes'>" +
       escapeHtml(course.minutes) +
-      "</p><ul>" +
-      course.includes.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") +
-      "</ul><p>By the end: " +
-      escapeHtml(course.outcome) +
-      "</p><p class='price'>" +
-      inr.format(course.price) +
-      "</p><button class='btn enroll" +
-      (course.full ? " light" : "") +
-      "' type='button'>Enroll</button>";
+      "</p><button class='btn light enroll' type='button'>Enroll &amp; pay</button>";
     card.querySelector(".enroll").addEventListener("click", () => openCheckout(course));
     grid.appendChild(card);
+  });
+
+  document.querySelectorAll("#course-filters button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const pace = button.getAttribute("data-pace");
+      document.querySelectorAll("#course-filters button").forEach((item) => {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      grid.querySelectorAll(".course").forEach((card) => {
+        card.hidden = pace !== "all" && card.dataset.pace !== pace;
+      });
+    });
   });
 
   const questions = [

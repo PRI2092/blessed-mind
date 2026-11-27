@@ -103,12 +103,21 @@
       </div>
     </section>
 
-    <section class="section" id="courses">
+    <section class="section courses-band" id="courses">
       <div class="wrap">
-        <p class="eyebrow">Six courses, by duration</p>
-        <h2>One path. Choose the length.</h2>
-        <p class="section-intro">You do not collect all six. A longer course is the same teaching with more time for a pattern that needs it. Prices are in Indian rupees. One payment. No subscription.</p>
-        <div class="path" id="length-path" aria-label="Course lengths"></div>
+        <div class="course-head">
+          <div>
+            <p class="eyebrow">Six courses, by duration</p>
+            <h2>Six lengths. <em>Pick your pace.</em></h2>
+            <p class="section-intro">You do not collect all six. A longer course is the same teaching, with more time for the pattern. One payment. No subscription.</p>
+          </div>
+          <div class="filters" id="course-filters" role="group" aria-label="Filter by length">
+            <button type="button" data-pace="all" aria-pressed="true">All lengths</button>
+            <button type="button" data-pace="short">7–14 days</button>
+            <button type="button" data-pace="month">21–30 days</button>
+            <button type="button" data-pace="long">60–90 days</button>
+          </div>
+        </div>
         <div class="course-grid" id="course-grid"></div>
         <noscript>
           <p>7 days First Step · 14 days Your Pattern · 21 days Triggers · 30 days Which, and Where · 60 days Make the Change · 90 days Your Own Version. Enable JavaScript to enrol.</p>
