@@ -13,7 +13,9 @@ window.BLESSED = {
   brand: "blesssed Mind",
   course: "Do It Now",
   razorpayKeyId: "",
-  whatsappNumber: "",
+  whatsappNumber: "919552523139",
+  contactPhone: "+91 95525 23139",
+  contactTel: "+919552523139",
   founder: {
     name: "Pavan Ingale",
     role: "Software engineer",
@@ -22,7 +24,7 @@ window.BLESSED = {
     clarityYear: 2016,
   },
   delivery:
-    "When a payment is confirmed, blesssed Mind writes to you on WhatsApp with how to begin. The 45-day in-person course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.",
+    "When a payment is confirmed, blesssed Mind writes to you on WhatsApp with how to begin. The 45-day personal course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.",
   courses: [
     {
       id: "overview",
@@ -59,7 +61,7 @@ window.BLESSED = {
       paymentButtonId: "pl_U5U7fPSFNm2mAU",
       button: "Pay ₹2,500",
       summary:
-        "The first full course. A week to begin the practice and keep it. Full attendance here counts toward the 45-day in-person application.",
+        "The first full course. A week to begin the practice and keep it. Full attendance here counts toward the 45-day personal application.",
       includes: [
         "Daily practice for seven days",
         "The practice matched to your state",
@@ -76,10 +78,11 @@ window.BLESSED = {
       minutes: "Thirty days · group",
       price: 4999,
       actual: 15000,
+      tag: "Most preferred",
       paymentButtonId: "pl_U5UCg9MQYtADR8",
       button: "Enroll & pay",
       summary:
-        "Thirty days with a group, to adapt the practice to real days. Full attendance counts toward the in-person application.",
+        "Thirty days with a group, to adapt the practice to real days. Full attendance counts toward the personal application.",
       includes: [
         "Guided group practice with Pavan",
         "Sound, visual, mantra, progressive, and Reiki-informed settling, used when they fit",
@@ -103,7 +106,7 @@ window.BLESSED = {
       includes: [
         "One-to-one guidance from Pavan",
         "A path adjusted as your state changes",
-        "Full attendance counts toward the in-person application",
+        "Full attendance counts toward the personal application",
       ],
     },
     {
@@ -123,17 +126,17 @@ window.BLESSED = {
       includes: [
         "A longer group practice for people who will stay with it",
         "More time to make the matched practice a habit",
-        "Full attendance counts toward the in-person application",
+        "Full attendance counts toward the personal application",
       ],
     },
     {
       id: "serious-personal",
       name: "Serious Practice",
-      format: "In person",
+      format: "Personal",
       lane: "personal",
       days: 45,
       unit: "days",
-      minutes: "Forty-five days · in person",
+      minutes: "Forty-five days · personal",
       price: 99999,
       actual: 120000,
       applicationFee: 500,

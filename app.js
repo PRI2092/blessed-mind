@@ -52,6 +52,30 @@
           : "Enrollment opens here shortly.";
   }
 
+  const contactPhone = String(cfg.contactPhone || "").trim();
+  const contactTel = String(cfg.contactTel || "").replace(/\s/g, "") ||
+    (contactPhone ? "tel:+" + contactPhone.replace(/\D/g, "") : "");
+
+  const telHref = contactTel
+    ? contactTel.startsWith("tel:")
+      ? contactTel
+      : "tel:" + contactTel.replace(/^tel:/, "")
+    : "";
+
+  document.querySelectorAll("[data-contact-phone]").forEach((el) => {
+    if (!contactPhone) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    if (el.tagName === "A" && telHref) el.href = telHref;
+  });
+
+  document.querySelectorAll("[data-contact-fill]").forEach((el) => {
+    if (!contactPhone) return;
+    el.textContent = contactPhone;
+  });
+
   const footerWa = document.querySelector("#footer-wa");
   if (footerWa && waNumber) {
     footerWa.hidden = false;
@@ -70,6 +94,7 @@
     card.innerHTML =
       "<p class='card-kicker'>" +
       escapeHtml(course.format) +
+      (course.tag ? "<span class='course-tag'>" + escapeHtml(course.tag) + "</span>" : "") +
       "</p><div class='days-row'><span class='days'>" +
       course.days +
       "</span><span class='days-unit'>" +
@@ -127,7 +152,7 @@
       options: [
         { id: "group", label: "With a group." },
         { id: "personal", label: "Personally, one to one." },
-        { id: "inperson", label: "In person, for the selective 45-day year." },
+        { id: "inperson", label: "The selective 45-day personal year." },
         { id: "either", label: "I am not sure yet." },
       ],
     },
