@@ -96,6 +96,7 @@ window.BLESSED = {
       minutes: "Thirty days · personal",
       price: 29999,
       actual: 49999,
+      paymentButtonId: "pl_U5UOxu7YxP8nnF",
       button: "Enroll & pay",
       summary:
         "The same thirty days, with personal guidance. The practice is chosen for your mind, your surroundings, and your aim.",
