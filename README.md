@@ -44,6 +44,6 @@ Until the key and WhatsApp number are set, the enroll button does not pretend th
 | Adapt | 30 days, group | ₹4,999 | ₹15,000 |
 | Adapt | 30 days, personal | ₹29,999 | ₹49,999 |
 | Serious Practice | 45 days, group | ₹60,000 | ₹90,000 |
-| Serious Practice | 45 days, in person | ₹99,999.99 if admitted | ₹1,20,000 |
+| Serious Practice | 45 days, in person | ₹99,999 if admitted | ₹1,20,000 |
 
 The in-person year is not sold from the button. The button takes the ₹500 application fee only. Change a fee in `config.js`. The story on the page lives in `index.html`.

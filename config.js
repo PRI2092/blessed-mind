@@ -22,7 +22,7 @@ window.BLESSED = {
     clarityYear: 2016,
   },
   delivery:
-    "When a payment is confirmed, blesssed Mind writes to you on WhatsApp with how to begin. The 45-day in-person course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.99.",
+    "When a payment is confirmed, blesssed Mind writes to you on WhatsApp with how to begin. The 45-day in-person course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.",
   courses: [
     {
       id: "overview",
@@ -134,7 +134,7 @@ window.BLESSED = {
       days: 45,
       unit: "days",
       minutes: "Forty-five days · in person",
-      price: 99999.99,
+      price: 99999,
       actual: 120000,
       applicationFee: 500,
       selective: true,
