@@ -65,6 +65,7 @@
     card.className = "course" + (course.selective ? " course--select" : "");
     card.id = "course-" + course.id;
     card.dataset.pace = course.lane;
+    if (course.also) card.dataset.also = course.also;
     const points = course.includes.slice(0, 3);
     card.innerHTML =
       "<p class='card-kicker'>" +
@@ -105,7 +106,8 @@
         item.setAttribute("aria-pressed", item === button ? "true" : "false");
       });
       grid.querySelectorAll(".course").forEach((card) => {
-        card.hidden = pace !== "all" && card.dataset.pace !== pace;
+        const lanes = (card.dataset.pace + " " + (card.dataset.also || "")).trim().split(/\s+/);
+        card.hidden = pace !== "all" && !lanes.includes(pace);
       });
     });
   });

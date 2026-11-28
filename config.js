@@ -127,6 +127,7 @@ window.BLESSED = {
       name: "Serious Practice",
       format: "In person",
       lane: "inperson",
+      also: "personal",
       days: 45,
       unit: "days",
       minutes: "Forty-five days · in person",
