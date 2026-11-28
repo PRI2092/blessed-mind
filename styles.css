@@ -430,13 +430,13 @@ h3 { font-size: 1.55rem; margin: 0 0 0.45rem; }
   align-items: center;
   padding: 0.28rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid rgba(227, 201, 138, 0.55);
-  background: rgba(227, 201, 138, 0.14);
-  color: #e3c98a;
+  border: 1px solid #ff8a3d;
+  background: #e8590c;
+  color: #fff8f1;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
 }
 
