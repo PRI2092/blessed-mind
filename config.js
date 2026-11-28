@@ -115,6 +115,7 @@ window.BLESSED = {
       minutes: "Forty-five days · group",
       price: 60000,
       actual: 90000,
+      paymentButtonId: "pl_U5UIM47Ei3woc6",
       button: "Enroll & pay",
       summary:
         "Forty-five days for the serious practitioner, walked with a group. Deeper than the month, and still a course you can enrol in directly.",
@@ -137,6 +138,7 @@ window.BLESSED = {
       applicationFee: 500,
       selective: true,
       seats: "8 places a year",
+      paymentButtonId: "pl_U5ULudCf2FQP7L",
       button: "Apply · ₹500",
       priceNote:
         "Course fee if you are admitted. The application fee is ₹500. Paying it does not reserve a seat. Admission is by questionnaire, your practice, an interview, and a declaration.",
