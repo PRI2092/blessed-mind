@@ -89,10 +89,12 @@
       (course.priceNote ? "<p class='price-note'>" + escapeHtml(course.priceNote) + "</p>" : "") +
       "<p class='minutes'>" +
       escapeHtml(course.minutes) +
-      "</p><button class='btn light enroll' type='button'>" +
-      escapeHtml(course.button || "Enroll & pay") +
-      "</button>";
-    card.querySelector(".enroll").addEventListener("click", () => startPayment(course));
+      "</p>" +
+      (course.paymentButtonId
+        ? ""
+        : "<button class='btn light enroll' type='button'>" + escapeHtml(course.button || "Enroll & pay") + "</button>");
+    if (course.paymentButtonId) mountRazorpayButton(card, course.paymentButtonId);
+    else card.querySelector(".enroll").addEventListener("click", () => startPayment(course));
     grid.appendChild(card);
   });
 
@@ -219,7 +221,8 @@
     enroll.className = "btn";
     enroll.type = "button";
     enroll.textContent = best.selective ? "Apply" : hasPaymentLink(best) ? "Pay " + money(best.price) : "Enroll in " + best.name;
-    enroll.addEventListener("click", () => startPayment(best));
+    if (best.paymentButtonId) mountRazorpayButton(result, best.paymentButtonId);
+    else enroll.addEventListener("click", () => startPayment(best));
     const again = document.createElement("button");
     again.className = "back";
     again.type = "button";
@@ -229,7 +232,8 @@
       picked.length = 0;
       renderChooser();
     });
-    result.append(enroll, again);
+    if (!best.paymentButtonId) result.append(enroll);
+    result.append(again);
     chooser.appendChild(result);
   }
 
@@ -246,6 +250,18 @@
   document.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", () => dialog.close());
   });
+
+  function mountRazorpayButton(parent, buttonId) {
+    if (!/^pl_[A-Za-z0-9]+$/.test(String(buttonId || ""))) return;
+    const form = document.createElement("form");
+    form.className = "razorpay-button";
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/payment-button.js";
+    script.async = true;
+    script.setAttribute("data-payment_button_id", buttonId);
+    form.appendChild(script);
+    parent.appendChild(form);
+  }
 
   function startPayment(course) {
     if (hasPaymentLink(course)) {
