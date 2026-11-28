@@ -42,11 +42,11 @@
 
   const payStep = document.querySelector("[data-pay-step]");
   if (payStep) {
-    const linked = cfg.courses.some(hasPaymentLink);
+    const linked = cfg.courses.filter(hasPaymentLink);
     payStep.textContent = keyOk
       ? "Pay once through Razorpay."
-      : linked
-        ? "The overview session pays ₹99 on Razorpay. Other courses open here shortly."
+      : linked.length
+        ? linked.map((course) => course.name + " pays " + money(course.price)).join(", ") + " on Razorpay. Other courses open here shortly."
         : waNumber
           ? "Write to Blessed Mind on WhatsApp to enrol."
           : "Enrollment opens here shortly.";
