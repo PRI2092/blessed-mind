@@ -56,6 +56,7 @@ window.BLESSED = {
       price: 2500,
       actual: 3500,
       paymentLink: "https://rzp.io/rzp/4gqZGRo8",
+      paymentButtonId: "pl_U5U7fPSFNm2mAU",
       button: "Pay ₹2,500",
       summary:
         "The first full course. A week to begin the practice and keep it. Full attendance here counts toward the 45-day in-person application.",
@@ -75,6 +76,7 @@ window.BLESSED = {
       minutes: "Thirty days · group",
       price: 4999,
       actual: 15000,
+      paymentButtonId: "pl_U5UCg9MQYtADR8",
       button: "Enroll & pay",
       summary:
         "Thirty days with a group, to adapt the practice to real days. Full attendance counts toward the in-person application.",
