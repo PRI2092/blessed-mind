@@ -187,7 +187,7 @@
         return {
           course: courseById("intro"),
           blocked:
-            "The 45-day in-person course does not take an application until you have finished one full course with full attendance. The overview session does not count. Begin with the 7-day introductory course.",
+            "The 45-day personal course does not take an application until you have finished one full course with full attendance. The overview session does not count. Begin with the 7-day introductory course.",
         };
       }
       return { course: courseById("serious-personal") };
@@ -418,7 +418,7 @@
   function openWhatsApp(course, person) {
     const lines = [
       course.selective
-        ? "Namaste. I am applying for the 45-day in-person course. I understand the fee does not reserve a seat."
+        ? "Namaste. I am applying for the 45-day personal course. I understand the fee does not reserve a seat."
         : "Namaste. I want to enrol in Do It Now.",
       "Course: " + course.name + " (" + course.days + " days)",
       "Name: " + person.name,
