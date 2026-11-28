@@ -1,6 +1,6 @@
-# Blessed Mind — Do It Now
+# blesssed Mind — Do It Now
 
-A one-page course site for **Blessed Mind**, the WhatsApp organisation of Pavan Ingale. The course is **Do It Now**: six lengths, from 7 to 90 days, for people who want to move out of procrastination.
+A one-page course site for **blesssed Mind**, the WhatsApp organisation of Pavan Ingale. The course is **Do It Now**: six lengths, from 7 to 90 days, for people who want to move out of procrastination.
 
 The page is static. It can be hosted on GitHub Pages. Payments use Razorpay Checkout in the browser. The Razorpay **Key Secret never goes in this repo**.
 

@@ -1,16 +1,16 @@
 /**
- * Blessed Mind — settings
+ * blesssed Mind — settings
  * --------------------------------------------------------------
  * 1. Paste your Razorpay Key ID. Never paste the Key Secret here.
  *    Test keys start with rzp_test_ and live keys start with rzp_live_.
- * 2. Paste the Blessed Mind WhatsApp number: country code, digits only.
+ * 2. Paste the blesssed Mind WhatsApp number: country code, digits only.
  *    Example: 9198XXXXXXXX
  * 3. Edit prices or course text below if you want to.
  *
  * This file is public once the site is on GitHub.
  */
 window.BLESSED = {
-  brand: "Blessed Mind",
+  brand: "blesssed Mind",
   course: "Do It Now",
   razorpayKeyId: "",
   whatsappNumber: "",
@@ -22,7 +22,7 @@ window.BLESSED = {
     clarityYear: 2016,
   },
   delivery:
-    "When a payment is confirmed, Blessed Mind writes to you on WhatsApp with how to begin. The 45-day in-person course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.99.",
+    "When a payment is confirmed, blesssed Mind writes to you on WhatsApp with how to begin. The 45-day in-person course is different: ₹500 is the application fee and does not reserve a seat. If you are admitted, the course fee is ₹99,999.99.",
   courses: [
     {
       id: "overview",

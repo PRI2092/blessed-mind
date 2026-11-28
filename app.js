@@ -48,7 +48,7 @@
       : linked.length
         ? linked.map((course) => course.name + " pays " + money(course.price)).join(", ") + " on Razorpay. Other courses open here shortly."
         : waNumber
-          ? "Write to Blessed Mind on WhatsApp to enrol."
+          ? "Write to blesssed Mind on WhatsApp to enrol."
           : "Enrollment opens here shortly.";
   }
 
@@ -310,7 +310,7 @@
     if (name.length < 2) return showError("Please add your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Please add a working email.");
     const digits = phone.replace(/\D/g, "");
-    if (digits.length < 8) return showError("Please add a phone number Blessed Mind can reach.");
+    if (digits.length < 8) return showError("Please add a phone number blesssed Mind can reach.");
     showError("");
 
     if (!keyOk && waNumber) {
@@ -376,8 +376,8 @@
     const note = document.querySelector("#success-copy");
     if (note) {
       note.textContent = course.selective
-        ? "This reference is for the application fee only. It is not admission. Blessed Mind will read your questionnaire, your practice, and the interview before any place is offered."
-        : "Keep this reference. Blessed Mind matches it in Razorpay before the course begins.";
+        ? "This reference is for the application fee only. It is not admission. blesssed Mind will read your questionnaire, your practice, and the interview before any place is offered."
+        : "Keep this reference. blesssed Mind matches it in Razorpay before the course begins.";
     }
     const send = document.querySelector("#send-wa");
     if (waNumber && person.paymentId) {
