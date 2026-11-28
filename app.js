@@ -36,13 +36,20 @@
     secure.textContent = keyOk ? "Secured by Razorpay" : "Payment opens once Razorpay is connected.";
   }
 
+  function hasPaymentLink(course) {
+    return /^https:\/\/rzp\.io\/rzp\/[A-Za-z0-9]+$/.test(String(course && course.paymentLink || ""));
+  }
+
   const payStep = document.querySelector("[data-pay-step]");
   if (payStep) {
+    const linked = cfg.courses.some(hasPaymentLink);
     payStep.textContent = keyOk
       ? "Pay once through Razorpay."
-      : waNumber
-        ? "Write to Blessed Mind on WhatsApp to enrol."
-        : "Enrollment opens here shortly.";
+      : linked
+        ? "The overview session pays ₹99 on Razorpay. Other courses open here shortly."
+        : waNumber
+          ? "Write to Blessed Mind on WhatsApp to enrol."
+          : "Enrollment opens here shortly.";
   }
 
   const footerWa = document.querySelector("#footer-wa");
@@ -85,7 +92,7 @@
       "</p><button class='btn light enroll' type='button'>" +
       escapeHtml(course.button || "Enroll & pay") +
       "</button>";
-    card.querySelector(".enroll").addEventListener("click", () => openCheckout(course));
+    card.querySelector(".enroll").addEventListener("click", () => startPayment(course));
     grid.appendChild(card);
   });
 
@@ -211,8 +218,8 @@
     const enroll = document.createElement("button");
     enroll.className = "btn";
     enroll.type = "button";
-    enroll.textContent = best.selective ? "Apply" : "Enroll in " + best.name;
-    enroll.addEventListener("click", () => openCheckout(best));
+    enroll.textContent = best.selective ? "Apply" : hasPaymentLink(best) ? "Pay " + money(best.price) : "Enroll in " + best.name;
+    enroll.addEventListener("click", () => startPayment(best));
     const again = document.createElement("button");
     again.className = "back";
     again.type = "button";
@@ -239,6 +246,14 @@
   document.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", () => dialog.close());
   });
+
+  function startPayment(course) {
+    if (hasPaymentLink(course)) {
+      window.location.assign(course.paymentLink);
+      return;
+    }
+    openCheckout(course);
+  }
 
   function openCheckout(course) {
     active = course;
@@ -412,7 +427,7 @@
 
   if (location.hash.startsWith("#enroll-")) {
     const course = cfg.courses.find((item) => item.id === location.hash.slice(8));
-    if (course) openCheckout(course);
+    if (course) startPayment(course);
   }
 
   const data = {

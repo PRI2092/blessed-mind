@@ -21,6 +21,8 @@ Optional: add a portrait at `assets/pavan.jpg`. If the file is missing, the page
 3. Leave the **Key Secret** in the dashboard.
 4. When a student pays, open Razorpay → Payments and confirm the payment id before you send the course. This site cannot verify a signature, because that needs the secret on a server.
 
+The overview session uses a Razorpay payment link in `config.js` (`paymentLink`). The button opens that page. Add the same field on another course when you create its link.
+
 Checkout prefills the student’s name, email, and phone, and stores the course name in the payment notes.
 
 ## GitHub Pages

@@ -34,7 +34,8 @@ window.BLESSED = {
       minutes: "One session",
       price: 99,
       actual: 200,
-      button: "Enroll & pay",
+      paymentLink: "https://rzp.io/rzp/1pAhUuPZ",
+      button: "Pay ₹99",
       summary:
         "See why you delay, and which practice fits the state of mind you have right now. This session does not count as a completed course.",
       includes: [
